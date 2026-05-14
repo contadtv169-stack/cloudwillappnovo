@@ -1,10 +1,10 @@
-const CACHE = 'cloud-super-will-v1';
+const CACHE = 'cloudwillappnovo-v1';
 const URLS = [
-  '/cloud-super-will/',
-  '/cloud-super-will/index.html',
-  '/cloud-super-will/styles.css',
-  '/cloud-super-will/app.js',
-  '/cloud-super-will/manifest.json'
+  '/cloudwillappnovo/',
+  '/cloudwillappnovo/index.html',
+  '/cloudwillappnovo/styles.css',
+  '/cloudwillappnovo/app.js',
+  '/cloudwillappnovo/manifest.json'
 ];
 
 self.addEventListener('install', (e) => {

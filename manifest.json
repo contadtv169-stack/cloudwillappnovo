@@ -2,12 +2,12 @@
   "name": "Cloud Super Will",
   "short_name": "Cloud SW",
   "description": "Sua nuvem pessoal com IA - Fotos, videos, documentos, chat IA",
-  "start_url": "/cloud-super-will/",
+  "start_url": "/cloudwillappnovo/",
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
   "orientation": "portrait",
-  "scope": "/cloud-super-will/",
+  "scope": "/cloudwillappnovo/",
   "icons": [
     {
       "src": "icons/icon-192.png",
