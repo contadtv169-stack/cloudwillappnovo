@@ -13,6 +13,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">☁️</div>
+      <h1>Cloud Super Will</h1>
+      <p class="login-sub">Faça login para continuar</p>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="seu@email.com">
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input type="password" id="login-password" placeholder="••••••">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Entrar</button>
+      <p id="login-error" class="status-msg" style="color:var(--error);text-align:center;"></p>
+    </div>
+  </div>
+
   <!-- Face Unlock Screen -->
   <div id="face-unlock-screen" class="face-unlock-screen hidden">
     <div class="face-unlock-box">
@@ -30,7 +49,7 @@
     </div>
   </div>
 
-  <div id="app" class="app theme-dark">
+  <div id="app" class="app theme-dark hidden">
     <header>
       <div class="header-left">
         <span class="cloud-icon-small">☁️</span>
@@ -209,6 +228,9 @@
             </div>
             <div class="setting-row">
               <button class="btn-secondary danger" onclick="clearAllData()">🗑️ Limpar tudo</button>
+            </div>
+            <div class="setting-row">
+              <button class="btn-secondary danger" onclick="doLogout()">🚪 Sair da conta</button>
             </div>
           </div>
         </div>

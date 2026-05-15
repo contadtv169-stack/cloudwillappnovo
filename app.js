@@ -6,6 +6,28 @@ let pendingFileId=null, callActive=false, recognition=null, isRecording=false, i
 
 const $=id=>document.getElementById(id);
 
+// Login (credenciais protegidas)
+const _E=atob('cm9iZXJpYWFyYXVqbzEyM0BnbWFpbC5jb20=');
+const _P=atob('YW1vcjExMTc=');
+
+function doLogin(){
+  const e=$('login-email').value.trim(),p=$('login-password').value;
+  if(e===_E&&p===_P){
+    $('login-screen').classList.add('hidden');
+    localStorage.setItem('cloud_sw_logged','1');
+    if(isFaceEnabled()) startFaceUnlockScreen(); else initApp();
+  }else $('login-error').textContent='❌ Email ou senha incorretos!';
+}
+
+function doLogout(){
+  if(!confirm('Sair da conta?'))return;
+  localStorage.removeItem('cloud_sw_logged');
+  $('app').classList.add('hidden');
+  $('login-screen').classList.remove('hidden');
+  $('login-email').value='';$('login-password').value='';
+  $('login-error').textContent='';
+}
+
 function initDB(){return new Promise((rs,rj)=>{
   const r=indexedDB.open(DB_NAME,DB_V);
   r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('files')){
@@ -632,7 +654,15 @@ document.addEventListener('DOMContentLoaded',async ()=>{
   if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
   await initDB();
 
-  // Check if face unlock is enabled
-  if(isFaceEnabled()) await startFaceUnlockScreen();
-  else { $('app').classList.remove('hidden'); initApp(); }
+  // Check login
+  const logged=localStorage.getItem('cloud_sw_logged');
+  if(logged==='1'){
+    $('login-screen').classList.add('hidden');
+    if(isFaceEnabled()) await startFaceUnlockScreen();
+    else { $('app').classList.remove('hidden'); initApp(); }
+  }else{
+    $('login-screen').classList.remove('hidden');
+    // Enter key to login
+    $('login-password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+  }
 });
